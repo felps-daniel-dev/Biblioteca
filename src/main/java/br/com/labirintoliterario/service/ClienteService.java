@@ -26,18 +26,18 @@ public class ClienteService {
     private ClienteMapper clienteMapper;
 
     public ClienteResponseDTO criar(ClienteRequestDTO dto) {
-        Cliente cliente = ClienteMa.toEntity(dto);
+        Cliente cliente = clienteMapper.toEntity(dto);
 
         Cliente salvo = repository.save(cliente);
 
-        return ClienteMa.toDTO(salvo);
+        return clienteMapper.toResponse(salvo);
     }
 
     public ClienteResponseDTO buscarPorId(Long id) {
         Cliente cliente = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
 
-        return ClienteMa.toDTO(cliente);
+        return clienteMapper.toResponse(cliente);
     }
 
     public ClienteResponseDTO atualizar(Long id, ClienteRequestDTO dto) {
@@ -51,7 +51,7 @@ public class ClienteService {
 
         Cliente atualizado = repository.save(cliente);
 
-        return ClienteMa.toDTO(atualizado);
+        return clienteMapper.toResponse(atualizado);
     }
 
     public void deletar(Long id) {
