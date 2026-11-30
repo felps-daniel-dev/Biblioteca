@@ -9,11 +9,14 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/clientes")
-@Tag(name= "Momentos", description = "Todo o CRUD de clientes")
+@Tag(name= "Clientes", description = "Todo o CRUD de clientes")
 public class ClienteController {
 
     @Autowired
@@ -59,11 +62,14 @@ public class ClienteController {
         service.deletar(id);
     }
 
-    /*@GetMapping("/")
+    @GetMapping("/")
     @Operation(summary = "Lista todos os Momentos", description = "Lista todos os momentos existentes com ou tem filtro(Titulo, Data Inicial, Data Final)")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Sucesso!"),
             @ApiResponse(responseCode = "404", description = "Não há Momentos!"),
             @ApiResponse(responseCode = "500", description = "Atualize a página!")
-    })*/
+    })
+    public ResponseEntity<List<ClienteResponseDTO>> listarClientes(){
+        return ResponseEntity.ok(service.listarClientes());
+    }
 }

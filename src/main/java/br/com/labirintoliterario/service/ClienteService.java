@@ -3,11 +3,14 @@ package br.com.labirintoliterario.service;
 import br.com.labirintoliterario.dto.ClienteRequestDTO;
 import br.com.labirintoliterario.dto.ClienteResponseDTO;
 import br.com.labirintoliterario.entity.Cliente;
+import br.com.labirintoliterario.mapper.ClienteMa;
 import br.com.labirintoliterario.mapper.ClienteMapper;
 import br.com.labirintoliterario.repository.ClienteRepository;
 import br.com.labirintoliterario.repository.EmprestimoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ClienteService {
@@ -18,19 +21,23 @@ public class ClienteService {
     @Autowired
     private EmprestimoRepository emprestimoRepository;
 
+
+    @Autowired
+    private ClienteMapper clienteMapper;
+
     public ClienteResponseDTO criar(ClienteRequestDTO dto) {
-        Cliente cliente = ClienteMapper.toEntity(dto);
+        Cliente cliente = ClienteMa.toEntity(dto);
 
         Cliente salvo = repository.save(cliente);
 
-        return ClienteMapper.toDTO(salvo);
+        return ClienteMa.toDTO(salvo);
     }
 
     public ClienteResponseDTO buscarPorId(Long id) {
         Cliente cliente = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
 
-        return ClienteMapper.toDTO(cliente);
+        return ClienteMa.toDTO(cliente);
     }
 
     public ClienteResponseDTO atualizar(Long id, ClienteRequestDTO dto) {
@@ -44,7 +51,7 @@ public class ClienteService {
 
         Cliente atualizado = repository.save(cliente);
 
-        return ClienteMapper.toDTO(atualizado);
+        return ClienteMa.toDTO(atualizado);
     }
 
     public void deletar(Long id) {
@@ -58,5 +65,10 @@ public class ClienteService {
         }
 
         repository.delete(cliente);
+    }
+
+    public List<ClienteResponseDTO> listarClientes() {
+        List<Cliente> clientes = repository.findAll();
+        return clienteMapper.toResponseList(clientes);
     }
 }
