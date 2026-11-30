@@ -3,16 +3,10 @@ package br.com.labirintoliterario.service;
 import br.com.labirintoliterario.entity.Emprestimo;
 import br.com.labirintoliterario.entity.Multa;
 import br.com.labirintoliterario.mapper.MultaMapper;
-import br.com.labirintoliterario.mapper.MultaMapperImpl;
 import br.com.labirintoliterario.mapper.StatusMulta;
 import br.com.labirintoliterario.repository.EmprestimoRepository;
-import org.assertj.core.api.Assert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -20,15 +14,12 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 
 @DataJpaTest
 @ActiveProfiles("test") // isso obriga o Spring a ler o application-test.properties e ignorar o perfil local
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)
-@Import({MultaService.class, MultaMapperImpl.class})
+@Import({MultaService.class, MultaMapper.class})
 class MultaServiceTest {
 
     @Autowired
