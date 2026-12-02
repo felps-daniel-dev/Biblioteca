@@ -1,5 +1,6 @@
 package br.com.labirintoliterario.config;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,12 +27,12 @@ public class TokenProvider {
 
 
     // gerar token
-    public String gerarToken(Authentication authentication){
-        UserDetails user = (UserDetails)authentication.getPrincipal();
+    public String gerarToken(Authentication authentication) {
+        UserDetails user = (UserDetails) authentication.getPrincipal();
         return buildToken(user.getUsername());
     }
 
-    private String buildToken(String username){
+    private String buildToken(String username) {
         Date now = new Date();
         Date expiration = new Date(now.getTime() + expirationTime);
 
@@ -44,15 +45,35 @@ public class TokenProvider {
     }
 
     // pega a assinatura com base na chave
-    private SecretKey getSigninKey(){
+    private SecretKey getSigninKey() {
         return Keys.hmacShaKeyFor(key.getBytes());
     }
 
 
     // validar token
+    public boolean isTokenValid(String token) {
+        try {
+            getClaims(token);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
+    private Claims getClaims(String token) {
+        //validar assinatura
+
+        //validar expiração
+        return Jwts.parser()
+                .verifyWith(getSigninKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+    }
 
 
     //extrair informações do token
-
+    private String getUsername(String token){
+        return getClaims(token).getSubject();
+    }
 }
