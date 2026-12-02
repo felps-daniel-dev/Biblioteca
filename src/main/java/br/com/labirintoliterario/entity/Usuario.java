@@ -25,7 +25,6 @@ public class Usuario implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
     @Column(nullable = false, unique = true)
     private String username;
 
@@ -40,18 +39,18 @@ public class Usuario implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        return roles;
     }
 
     @Override
     public String getUsername() {
-        return "";
+        return username;
     }
 
 
     @Override
     public String getPassword() {
-        return "";
+        return senha;
     }
 
     @Override
