@@ -9,10 +9,6 @@ import br.com.labirintoliterario.dto.LivroResponseDto;
 import br.com.labirintoliterario.entity.Livro;
 import br.com.labirintoliterario.mapper.LivroMapper;
 import br.com.labirintoliterario.repository.LivroRepository;
-import org.springframework.stereotype.Service;
-import java.util.List;
-import java.util.stream.Collectors;
-
 
 @Service
 public class LivroService {
