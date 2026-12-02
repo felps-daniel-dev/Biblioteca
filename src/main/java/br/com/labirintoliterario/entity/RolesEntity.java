@@ -16,7 +16,7 @@ import org.springframework.security.core.GrantedAuthority;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class RulesEntity implements GrantedAuthority {
+public class RolesEntity implements GrantedAuthority {
 
     @Id
     private Long id;
