@@ -42,6 +42,7 @@ public class SecurityConfig {
                                 .requestMatchers("/api/clientes/**").hasRole("ADMIN")
                                 .requestMatchers("/api/emprestimos/**").hasAnyRole("ADMIN","BIBLIOTECARIO")
                                 .requestMatchers("/api/reservas/**").hasAnyRole("ADMIN","BIBLIOTECARIO")
+                                .requestMatchers("/api/multas/**").hasAnyRole("ADMIN","BIBLIOTECARIO")
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
