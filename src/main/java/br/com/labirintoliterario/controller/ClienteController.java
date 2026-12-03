@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -58,6 +59,7 @@ public class ClienteController {
             @ApiResponse(responseCode = "204", description = "Momento foi excluido com Sucesso!"),
             @ApiResponse(responseCode = "404", description = "Momento não encontrado")
     })
+    //@PreAuthorize("#usuario_id == authentication.principal.id")  vai fazer a segurança de um usuario não acessar as informações do outro
     public void deletar(@PathVariable Long id) {
         service.deletar(id);
     }
