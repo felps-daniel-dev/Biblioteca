@@ -16,7 +16,7 @@ import java.util.Date;
 @Component
 public class TokenProvider {
 
-    // classe sera usada para goerenciar tokens
+    // classe sera usada para gerenciar tokens
 
 
     @Value("${JWT_EXPIRATION}")
