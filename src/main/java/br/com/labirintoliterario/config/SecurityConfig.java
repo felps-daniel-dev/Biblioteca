@@ -37,6 +37,11 @@ public class SecurityConfig {
                         }))
                 .authorizeHttpRequests(auth ->
                         auth.requestMatchers(HttpMethod.POST, "/v1/auth/**").permitAll()
+                                .requestMatchers( "/api/livros").hasAnyRole("ADMIN","BIBLIOTECARIO")
+                                .requestMatchers(HttpMethod.GET, "/api/clientes").hasRole("BIBLIOTECARIO")
+                                .requestMatchers("/api/clientes/**").hasRole("ADMIN")
+                                .requestMatchers("/api/emprestimos/**").hasAnyRole("ADMIN","BIBLIOTECARIO")
+                                .requestMatchers("/api/reservas/**").hasAnyRole("ADMIN","BIBLIOTECARIO")
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
