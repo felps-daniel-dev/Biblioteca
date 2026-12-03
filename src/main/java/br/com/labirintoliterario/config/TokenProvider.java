@@ -19,10 +19,10 @@ public class TokenProvider {
     // classe sera usada para gerenciar tokens
 
 
-    @Value("${JWT_EXPIRATION}")
+    @Value("${api.security.token.expiration}")
     private long expirationTime;
 
-    @Value("${JWT_SECRET}")
+    @Value("${api.security.token.secret}")
     private String key;
 
 
