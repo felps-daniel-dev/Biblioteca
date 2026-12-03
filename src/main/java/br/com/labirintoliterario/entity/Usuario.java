@@ -1,10 +1,8 @@
 package br.com.labirintoliterario.entity;
 
+import br.com.labirintoliterario.RoleType;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -19,6 +17,7 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Usuario implements UserDetails {
 
     @Id
@@ -30,6 +29,9 @@ public class Usuario implements UserDetails {
 
     @Column(nullable = false, unique = true)
     private String senha;
+
+    @Enumerated(EnumType.STRING)
+    private RoleType tipo;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "usuario_roles",
